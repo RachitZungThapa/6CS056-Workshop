@@ -3,33 +3,39 @@
 @section('title', 'Students')
 
 @section('content')
-    <h1>Students</h1>
-
-    <a href="{{ route('students.create') }}">Create Student</a>
-
-    <div class="form-group">
-        <input type="search" id="student-search" placeholder="Search students...">
+    <div class="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold">Students</h1>
+            <p class="text-sm text-gray-500">View and manage student records.</p>
+        </div>
+        <a href="{{ route('students.create') }}" class="rounded-md bg-blue-600 px-4 py-2 text-center font-medium text-white hover:bg-blue-700">Create Student</a>
     </div>
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="student-table-body">
-            {{-- Students will be loaded using Fetch API --}}
-        </tbody>
-    </table>
+    <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+        <input type="search" id="student-search" placeholder="Search students..." class="mb-4 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 md:max-w-sm">
 
-    <div id="student-pagination">
-        <button type="button" id="student-previous" disabled>Previous</button>
-        <span id="student-page">Page 1</span>
-        <button type="button" id="student-next">Next</button>
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[600px] text-left text-sm [&_th]:bg-gray-100 [&_th]:px-4 [&_th]:py-3 [&_td]:whitespace-nowrap [&_td]:px-4 [&_td]:py-3 [&_tbody_tr]:border-t [&_tbody_tr]:border-gray-200 [&_tbody_tr:hover]:bg-gray-50 [&_td_a]:mr-3 [&_td_a]:text-blue-600 [&_td_a:hover]:underline [&_td_button]:cursor-pointer [&_td_button]:text-red-600 [&_td_button:hover]:underline">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="student-table-body">
+                    {{-- Students will be loaded using Fetch API --}}
+                </tbody>
+            </table>
+        </div>
+
+        <div id="student-pagination" class="mt-4 flex items-center justify-between gap-3">
+            <button type="button" id="student-previous" disabled class="cursor-pointer rounded-md border border-gray-300 px-4 py-2 text-sm hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50">Previous</button>
+            <span id="student-page" class="text-sm text-gray-600">Page 1</span>
+            <button type="button" id="student-next" class="cursor-pointer rounded-md border border-gray-300 px-4 py-2 text-sm hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50">Next</button>
+        </div>
     </div>
 
     <script>
